@@ -1,0 +1,88 @@
+﻿@model IEnumerable<GLMS.Web.Models.Client>
+
+<style>
+    body {
+        background-color: #0b1f3a;
+        color: white;
+    }
+
+    .container-custom {
+        max-width: 900px;
+        margin: 40px auto;
+    }
+
+    h2, th, td, label {
+        color: white;
+    }
+
+    .table-custom {
+        background-color: #122b52;
+        border-radius: 10px;
+        overflow: hidden;
+        color: white;
+    }
+
+        .table-custom th {
+            background-color: #1f3c73;
+            text-align: center;
+            color: white;
+        }
+
+        .table-custom td {
+            text-align: center;
+            color: white;
+        }
+
+        .table-custom tr:hover {
+            background-color: #1a3563;
+        }
+
+    .btn-primary {
+        background-color: #2e6df6;
+        border: none;
+        color: white;
+    }
+
+    a {
+        color: white;
+    }
+</style>
+
+<div class="container-custom">
+
+    <h2 style="text-align: center;">Clients</h2>
+
+    <div class="text-center">
+        <a class="btn btn-primary" asp-action="Create">Add Client</a>
+    </div>
+
+    <table class="table table-custom mt-4">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Region</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.ContactDetails</td>
+                        <td>@item.Region</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No clients found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

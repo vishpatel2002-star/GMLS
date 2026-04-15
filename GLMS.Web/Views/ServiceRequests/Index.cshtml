@@ -1,0 +1,87 @@
+﻿@model IEnumerable<GLMS.Web.Models.ServiceRequest>
+
+<style>
+    body {
+        background-color: #0b1f3a;
+        color: white;
+    }
+
+    .container-custom {
+        max-width: 1000px;
+        margin: 40px auto;
+    }
+
+    h2, th, td {
+        color: white;
+        text-align: center;
+    }
+
+    /* Table Styling */
+    .table-custom {
+        background-color: #122b52;
+        border-radius: 10px;
+        overflow: hidden;
+        color: white;
+    }
+
+        .table-custom th {
+            background-color: #1f3c73;
+        }
+
+        .table-custom td {
+            vertical-align: middle;
+        }
+
+        .table-custom tr:hover {
+            background-color: #1a3563;
+        }
+
+    /* Buttons */
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+    }
+</style>
+
+<div class="container-custom">
+
+    <h2>Service Requests</h2>
+
+    <div class="text-center mb-3">
+        <a class="btn btn-success" asp-action="Create">New Request</a>
+    </div>
+
+    <table class="table table-custom">
+        <thead>
+            <tr>
+                <th>Client - Contract</th>
+                <th>Description</th>
+                <th>USD</th>
+                <th>ZAR</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Contract?.Client?.Name - #@item.Contract?.ContractId</td>
+                        <td>@item.Description</td>
+                        <td>$@item.CostUSD</td>
+                        <td>R @item.CostZAR</td>
+                        <td>@item.Status</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">No service requests found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
