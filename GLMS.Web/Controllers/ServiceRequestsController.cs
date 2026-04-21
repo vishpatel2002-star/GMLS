@@ -110,5 +110,39 @@ namespace GLMS.Web.Controllers
 
             return Content((usd * rate).ToString());
         }
+
+        // APPROVE
+        [HttpPost]
+        public async Task<IActionResult> Approve(int id)
+        {
+            var request = await _context.ServiceRequests.FindAsync(id);
+
+            if (request == null)
+            {
+                return NotFound();
+            }
+
+            request.Status = "Approved";
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // REJECT
+        [HttpPost]
+        public async Task<IActionResult> Reject(int id)
+        {
+            var request = await _context.ServiceRequests.FindAsync(id);
+
+            if (request == null)
+            {
+                return NotFound();
+            }
+
+            request.Status = "Rejected";
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

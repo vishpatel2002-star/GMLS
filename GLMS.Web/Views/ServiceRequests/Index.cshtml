@@ -59,6 +59,7 @@
                 <th>USD</th>
                 <th>ZAR</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -71,14 +72,49 @@
                         <td>@item.Description</td>
                         <td>$@item.CostUSD</td>
                         <td>R @item.CostZAR</td>
-                        <td>@item.Status</td>
+
+                        <!-- STATUS WITH COLOR -->
+                        <td>
+                            @if (item.Status == "Approved")
+                            {
+                                <span class="badge bg-success">Approved</span>
+                            }
+                            else if (item.Status == "Rejected")
+                            {
+                                <span class="badge bg-danger">Rejected</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            }
+                        </td>
+
+                        <!-- ACTION BUTTONS -->
+                        <td>
+                            @if (item.Status == "Pending")
+                            {
+                                <form asp-action="Approve" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@item.ServiceRequestId" />
+                                    <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                                </form>
+
+                                <form asp-action="Reject" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@item.ServiceRequestId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
                     </tr>
                 }
             }
             else
             {
                 <tr>
-                    <td colspan="5">No service requests found.</td>
+                    <td colspan="6">No service requests found.</td>
                 </tr>
             }
         </tbody>
